@@ -1,0 +1,24 @@
+---
+const currentPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
+const LAB_NAV_ITEMS = [
+  { href: '/lab/', label: 'Lab Hub & Architecture' },
+  { href: '/lab/action-authority/', label: 'Lab 01: Action Authority' },
+  { href: '/lab/turn-detection/', label: 'Lab 02: Turn Detection' },
+  { href: '/lab/evidence-extraction/', label: 'Lab 03: Evidence Extraction' },
+] as const;
+---
+
+<nav class="lab-subnav" aria-label="Lab instruments">
+  {LAB_NAV_ITEMS.map((item) => (
+    <a
+      class="lab-subnav__link"
+      href={item.href}
+      aria-current={currentPath === item.href ? 'page' : undefined}
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>

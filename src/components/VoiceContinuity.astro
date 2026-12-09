@@ -1,0 +1,20 @@
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+
+    :root {
+      view-transition-name: none;
+    }
+
+    [data-voice-plate] {
+      view-transition-name: voice-wave;
+    }
+
+    ::view-transition-group(voice-wave) {
+      animation-duration: 240ms;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#F5F1E8" />
+  <rect x="0" y="0" width="16" height="1" fill="#182026" />
+  <rect x="0" y="15" width="16" height="1" fill="#182026" />
+  <rect x="0" y="0" width="1" height="16" fill="#182026" />
+  <rect x="15" y="0" width="1" height="16" fill="#182026" />
+  <!-- Stepped 1-bit VN / test-pulse emblem -->
+  <rect x="3" y="4" width="2" height="5" fill="#182026" />
+  <rect x="5" y="9" width="2" height="3" fill="#182026" />
+  <rect x="7" y="4" width="2" height="5" fill="#182026" />
+  <!-- Persimmon calibration dot -->
+  <rect x="10" y="4" width="3" height="3" fill="#D9431F" />
+  <!-- Moss status notch -->
+  <rect x="10" y="9" width="3" height="3" fill="#235C40" />
+</svg>

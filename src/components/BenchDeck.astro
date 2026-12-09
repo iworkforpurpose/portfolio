@@ -1,0 +1,109 @@
+---
+import {
+  BENCH_SCENARIOS,
+  CRT_CHANNELS,
+  DEFAULT_CRT_CHANNEL,
+  getModeReadout,
+} from '../data/instrument';
+import PixelCrtDisplay from './diagrams/PixelCrtDisplay.astro';
+
+const decision = BENCH_SCENARIOS[DEFAULT_CRT_CHANNEL.id];
+const initialModeReadout = getModeReadout('build');
+---
+
+<div class="bench-deck" data-bench role="region" aria-label="Curiosity Machine Instrument">
+  <div class="bench-deck__frame">
+    <!-- Etched Chassis Header Strip -->
+    <div class="bench-deck__plate-bar">
+      <div class="bench-deck__plate-title">
+        <span class="screw-dot" aria-hidden="true"></span>
+        <span>CURIOSITY MACHINE // EP-01</span>
+      </div>
+      <div class="bench-deck__plate-meta">
+        <span>SYNTHETIC SIMULATION</span>
+        <a class="bench-deck__lab-link" href="/lab/">
+          Open full Lab &rarr;
+        </a>
+        <span class="screw-dot" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="bench-deck__grid">
+      <!-- Left Bay: Primary Mode Switch + Mobile Invitation -->
+      <div class="bench-deck__bay bench-deck__bay--mode">
+        <p class="bench-deck__prompt" data-bench-prompt>
+          {decision.prompt}
+        </p>
+
+        <div class="bench-deck__switch-row">
+          <button
+            id="inspection-mode-switch"
+            type="button"
+            class="rocker-switch"
+            role="switch"
+            aria-checked="false"
+            disabled
+            data-mode-switch
+            aria-label="Build Break"
+            aria-describedby="v3-mode-readout"
+          >
+            <span class="rocker-switch__label rocker-switch__label--build">Build</span>
+            <span class="rocker-switch__track" aria-hidden="true">
+              <span class="rocker-switch__thumb"></span>
+            </span>
+            <span class="rocker-switch__label rocker-switch__label--break">Break</span>
+          </button>
+
+          <div class="pixel-lamp pixel-lamp--moss" data-mode-lamp aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bench-deck__bay bench-deck__bay--crt">
+        <PixelCrtDisplay id="v3-crt" initialChannel={DEFAULT_CRT_CHANNEL}>
+          <span id="v3-mode-readout" class="bench-deck__readout" data-mode-readout role="status">
+            {initialModeReadout}
+          </span>
+          <a class="bench-deck__decision" data-bench-decision href={decision.href}>
+            <span data-bench-decision-label>{decision.link}</span> <span aria-hidden="true">↗</span>
+          </a>
+        </PixelCrtDisplay>
+      </div>
+
+      <!-- Right Bay: Sculpted Physical Channel Keys -->
+      <div class="bench-deck__bay bench-deck__bay--channels">
+        <span class="bench-deck__label">DISPLAY CHANNEL</span>
+        <div class="bench-deck__channels" role="group" aria-label="Select pixel specimen channel">
+          {CRT_CHANNELS.map((channel) => (
+            <button
+              type="button"
+              class="deck-key"
+              aria-pressed={channel.id === DEFAULT_CRT_CHANNEL.id ? 'true' : 'false'}
+              disabled
+              data-crt-container="v3-crt"
+              data-crt-target={channel.id}
+            >
+              <span class="deck-key__pip" aria-hidden="true" />
+              <span>{channel.buttonLabel}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <p class="bench-static">
+        In this synthetic example, a naive detector cuts off the agent when it hears “haan”.
+        Adaptive handling can let the reply continue.
+      </p>
+    </noscript>
+  </div>
+</div>

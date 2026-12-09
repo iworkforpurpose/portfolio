@@ -1,0 +1,42 @@
+{
+  "name": "vighnesh-nama-portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "npm run check && npm run lint && npm run format:check && npm run build && npm run test:unit && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.3",
+    "lighthouse": "13.7.0",
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "4.1.12"
+  }
+}

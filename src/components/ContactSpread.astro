@@ -1,0 +1,57 @@
+---
+import { CONTACT, PROFILE } from '../data/portfolio';
+---
+
+<section id="contact" class="band band--last" aria-labelledby="contact-heading">
+  <div class="page-frame contact-grid">
+    <div class="hero-copy">
+      <span class="section-kicker">04 // DIRECT CHANNELS</span>
+      <h2 id="contact-heading" class="section-title">
+        {CONTACT.heading}
+      </h2>
+      <p class="hero-intro">{CONTACT.body}</p>
+      <p class="availability-inline">{PROFILE.availability}</p>
+    </div>
+
+    <div class="contact-panel">
+      <div class="email-block">
+        <a id="contact-email-value" class="email-address" href={`mailto:${CONTACT.email}`}>
+          {CONTACT.email}
+        </a>
+        <div class="copy-wrap">
+          <button
+            type="button"
+            class="btn-keycap btn-keycap--secondary copy-button"
+            {...({ command: '--copy', commandfor: 'contact-email-value' } as Record<
+              string,
+              string
+            >)}
+            aria-label={`Copy email address ${CONTACT.email}`}
+          >
+            Copy email
+          </button>
+          <span class="copy-status" role="status" data-visible="false"></span>
+        </div>
+      </div>
+
+      <ul class="social-links">
+        {CONTACT.links.map((item) => (
+          <li>
+            <a class="social-row" href={item.href} target="_blank" rel="noopener noreferrer">
+              <span style="font-weight: 600;">{item.label}</span>
+              <span class="mono social-row__handle">{item.handle} &#8599;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        class="btn-keycap btn-keycap--secondary"
+        href={PROFILE.cvHref}
+        download={PROFILE.cvDownloadFilename}
+      >
+        <span>{PROFILE.actions.cv}</span>
+      </a>
+    </div>
+  </div>
+</section>

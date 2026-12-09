@@ -1,0 +1,328 @@
+---
+import LabLayout from '../../layouts/LabLayout.astro';
+import {
+  DEFAULT_TURN_DELAY_MS,
+  ILLUSTRATIVE_TUNED_DELAY_MS,
+  MAX_TURN_DELAY_MS,
+  MIN_TURN_DELAY_MS,
+  SYNTHETIC_CALLER_OPENING,
+  SYNTHETIC_HAAN_CUE,
+  createInitialTurnDetectionState,
+} from '../../lib/lab/turn-detection';
+
+const initialState = createInitialTurnDetectionState();
+const initialEotWidthPct = Math.round((initialState.detectorDelayMs / 3800) * 100);
+---
+
+<LabLayout
+  title="Lab 02 // Turn Detection & Backchannel Interruption | Vighnesh Nama"
+  description="Interactive deterministic browser simulation demonstrating how voice activity detection, end-of-turn delay and conversational acknowledgements like haan interact."
+  kicker="LAB 02 // TURN DETECTION & BACKCHANNELS"
+  heading="Anatomy of an awkward conversation"
+  lead="What happens when brief listening acknowledgements are treated as interruptions, and why end-of-turn detection delay is only part of overall response latency?"
+>
+  <div class="page-frame lab-body">
+    <section
+      class="chassis-panel"
+      data-lab-turn-detection
+      aria-label="Turn Detection and Backchannel Simulator"
+    >
+      <div class="bench-deck__plate-bar">
+        <div class="bench-deck__plate-title">
+          <span class="screw-dot" aria-hidden="true"></span>
+          <span>CURIOSITY MACHINE // LAB-02</span>
+        </div>
+        <div class="bench-deck__plate-meta">
+          <span>ILLUSTRATIVE TIMELINE (NOT REAL AUDIO OR BENCHMARKS)</span>
+          <span class="screw-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="lab-01-grid">
+        <!-- Left Console: Delay Slider + Presets + Adaptive Switch + Caller Cue -->
+        <div class="bench-deck__bay">
+          <div class="lab-caller-card">
+            <span class="lab-caller-card__label">SYNTHETIC TURN SCENARIO</span>
+            <p class="lab-caller-card__quote">
+              Caller: "{SYNTHETIC_CALLER_OPENING}" &rarr; Agent replies &rarr; Caller cue: "
+              <span data-caller-cue-quote>{SYNTHETIC_HAAN_CUE}</span>"
+            </p>
+          </div>
+
+          <div class="lab-control-group">
+            <div class="lab-slider-head">
+              <label class="bench-deck__label" for="turn-delay-slider">
+                END-OF-TURN DETECTOR DELAY (500 TO 3000 MS)
+              </label>
+              <output class="lab-slider-value" for="turn-delay-slider" data-delay-output>
+                {initialState.detectorDelayMs} ms
+              </output>
+            </div>
+
+            <input
+              id="turn-delay-slider"
+              class="lab-range"
+              type="range"
+              min={MIN_TURN_DELAY_MS}
+              max={MAX_TURN_DELAY_MS}
+              step="100"
+              value={initialState.detectorDelayMs}
+              aria-valuetext={`${initialState.detectorDelayMs} milliseconds (illustrative ${initialState.turnTimingBand})`}
+              data-delay-slider
+            />
+
+            <div class="lab-range-scale" aria-hidden="true">
+              <span>500 ms</span>
+              <span>900 ms</span>
+              <span>2500 ms</span>
+              <span>3000 ms</span>
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">ILLUSTRATIVE SYNTHETIC PRESETS (NOT BENCHMARKS)</span>
+            <div
+              class="lab-key-row"
+              role="group"
+              aria-label="Select illustrative detector delay preset"
+            >
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="false"
+                data-delay-preset={MIN_TURN_DELAY_MS}
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>500 ms Min</span>
+              </button>
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="false"
+                data-delay-preset={ILLUSTRATIVE_TUNED_DELAY_MS}
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>900 ms Illustrative</span>
+              </button>
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="true"
+                data-delay-preset={DEFAULT_TURN_DELAY_MS}
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>2500 ms Illustrative</span>
+              </button>
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="false"
+                data-delay-preset={MAX_TURN_DELAY_MS}
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>3000 ms Max</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">ADAPTIVE INTERRUPTIONS (HEURISTIC FILTER)</span>
+            <div class="bench-deck__switch-row">
+              <button
+                id="adaptive-interruptions-switch"
+                type="button"
+                class="rocker-switch"
+                role="switch"
+                aria-checked="false"
+                data-adaptive-switch
+              >
+                <span class="rocker-switch__label rocker-switch__label--build">Naive VAD</span>
+                <span class="rocker-switch__track" aria-hidden="true">
+                  <span class="rocker-switch__thumb"></span>
+                </span>
+                <span class="rocker-switch__label rocker-switch__label--break">Adaptive</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">CALLER MID-REPLY SIGNAL</span>
+            <div
+              class="lab-key-row"
+              role="group"
+              aria-label="Select synthetic caller signal during agent speech"
+            >
+              <button type="button" class="deck-key" aria-pressed="true" data-cue-btn="haan">
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>"{SYNTHETIC_HAAN_CUE}" (Acknowledgement)</span>
+              </button>
+              <button type="button" class="deck-key" aria-pressed="false" data-cue-btn="sustained">
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Sustained Takeover ("Wait, Friday...")</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn-keycap btn-keycap--secondary" data-turn-reset>
+              Reset Bench
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Readout: Recessed CRT Timeline + Latency Separation + Accessible Summary -->
+        <div class="bench-deck__bay">
+          <div class="crt-bezel">
+            <div class="crt-screen">
+              <div class="crt-hud">
+                <span class="crt-hud__ch" data-turn-hud-mode>
+                  MODE: NAIVE VAD BARGE-IN
+                </span>
+                <span class="crt-hud__state--break" style="display:inline;" data-turn-hud-outcome>
+                  AGENT: STOPPED
+                </span>
+              </div>
+
+              <div class="lab-crt-counters">
+                <div class="lab-counter">
+                  <span class="lab-counter__label">EOT DETECTOR WAIT</span>
+                  <span class="lab-counter__value" data-turn-eot-ms>
+                    {initialState.detectorDelayMs} ms
+                  </span>
+                </div>
+                <div class="lab-counter">
+                  <span class="lab-counter__label">+ DOWNSTREAM BUDGET</span>
+                  <span class="lab-counter__value" data-turn-downstream-ms>
+                    +{initialState.illustrativeDownstreamMs} ms
+                  </span>
+                </div>
+                <div class="lab-counter">
+                  <span class="lab-counter__label">SIM. FIRST WORD</span>
+                  <span class="lab-counter__value" data-turn-total-ms data-alert="true">
+                    {initialState.totalTimeToFirstWordMs} ms
+                  </span>
+                </div>
+              </div>
+
+              <!-- Purely visual timeline representation paired with accessible DOM readouts below -->
+              <div class="lab-timeline-box" aria-hidden="true">
+                <div class="lab-track">
+                  <div class="lab-track__head">
+                    <span>01 TURN-END WINDOW VS. OVERALL LATENCY (ILLUSTRATIVE)</span>
+                    <span data-timeline-band-label>{initialState.turnTimingBand}</span>
+                  </div>
+                  <div class="lab-track__bar">
+                    <div class="lab-seg lab-seg--caller">CALLER ENDS</div>
+                    <div
+                      class="lab-seg lab-seg--eot"
+                      data-timeline-eot-bar
+                      data-band={initialState.turnTimingBand}
+                      style={`flex: 0 0 ${initialEotWidthPct}%`}
+                    >
+                      EOT {initialState.detectorDelayMs} ms
+                    </div>
+                    <div class="lab-seg lab-seg--downstream">
+                      +{initialState.illustrativeDownstreamMs} ms STT/LLM/TTS
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lab-track">
+                  <div class="lab-track__head">
+                    <span>02 MID-SPEECH ACKNOWLEDGEMENT TIMELINE (NOT REAL AUDIO)</span>
+                    <span data-timeline-cue-tag>CUE: "HAAN"</span>
+                  </div>
+                  <div class="lab-track__bar">
+                    <div class="lab-seg lab-seg--agent-play">AGENT SPEAKING</div>
+                    <div class="lab-seg lab-seg--cue" data-timeline-cue-block>
+                      "HAAN"
+                    </div>
+                    <div class="lab-seg lab-seg--outcome-stop" data-timeline-outcome-block>
+                      HALTED MID-SENTENCE
+                    </div>
+                  </div>
+                  <div class="lab-script-compare">
+                    <span>
+                      Agent: "{initialState.agentScriptBeforeCue}" &rarr;{' '}
+                      <span class="lab-script-compare__cue" data-timeline-cue-text>
+                        Caller: "{SYNTHETIC_HAAN_CUE}"
+                      </span>{' '}
+                      &rarr;{' '}
+                      <span data-timeline-after-text>{initialState.agentScriptAfterCue}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-status-bar" role="status" aria-live="polite" data-turn-summary>
+            {initialState.nonvisualSummary}
+          </div>
+
+          <ul class="lab-trace-list">
+            <li class="lab-trace-item" data-tone="ink" data-turn-timing-card>
+              <span class="lab-trace-item__code" data-turn-timing-code>
+                EOT WINDOW VS. RESPONSE LATENCY ({initialState.detectorDelayMs} ms vs.{' '}
+                {initialState.totalTimeToFirstWordMs} ms)
+              </span>
+              <span data-turn-timing-text>{initialState.timingExplanation}</span>
+            </li>
+            <li class="lab-trace-item" data-tone="persimmon" data-turn-interruption-card>
+              <span class="lab-trace-item__code" data-turn-interruption-code>
+                {initialState.cueClassification.toUpperCase()}
+              </span>
+              <span data-turn-interruption-text>{initialState.interruptionExplanation}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="lab-explainer"
+      aria-label="Voice activity, turn detection and backchannel mechanics"
+    >
+      <div class="lab-explainer__col">
+        <span class="section-kicker">THREE DIFFERENT SIGNALS</span>
+        <h2 class="section-title">VAD is not turn detection</h2>
+        <ul>
+          <li>
+            <strong>Voice Activity Detection (VAD):</strong> Detects raw speech energy frames. It
+            tells you someone made a sound, not whether they finished a thought or want the floor.
+          </li>
+          <li>
+            <strong>Turn detection:</strong> Estimates whether a caller is done speaking. Longer
+            wait windows reduce accidental cut-ins during mid-sentence pauses, at the cost of
+            awkward silence before a reply starts.
+          </li>
+          <li>
+            <strong>Backchannel acknowledgements:</strong> Short cues such as "haan" or "okay"
+            usually signal active listening rather than interruption. Adaptive filtering ignores
+            brief acknowledgements while still yielding on sustained speech, though heuristics
+            remain imperfect in noisy audio conditions.
+          </li>
+        </ul>
+      </div>
+
+      <div class="lab-explainer__col">
+        <span class="section-kicker">LATENCY ACCOUNTING</span>
+        <h2 class="section-title">Endpointing delay is only stage one</h2>
+        <p>
+          Shrinking end-of-turn detection wait from an illustrative 2500 ms to 900 ms removes 1600
+          ms of dead air, yet never equals overall response latency by itself.
+        </p>
+        <p>
+          Before the caller hears the first spoken word, the pipeline still spends time finalizing
+          the transcript, generating the first language model tokens, and synthesizing the opening
+          audio frame. All timings on this instrument are hard-coded synthetic estimates for
+          explanation, not measured production benchmarks.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import '../../scripts/lab/turn-detection';
+  </script>
+</LabLayout>

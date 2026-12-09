@@ -1,0 +1,54 @@
+---
+import { PROFILE } from '../data/portfolio';
+
+const isLabActive = Astro.url.pathname.startsWith('/lab');
+---
+
+<header class="site-header">
+  <div class="page-frame header-inner">
+    <a class="brand-lockup" href="/#top">
+      <svg class="brand-emblem" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect width="16" height="16" fill="#FBF9F4" />
+        <rect x="2" y="3" width="2" height="6" fill="#182026" />
+        <rect x="4" y="9" width="2" height="3" fill="#182026" />
+        <rect x="6" y="3" width="2" height="6" fill="#182026" />
+        <rect x="10" y="3" width="4" height="4" fill="#D9431F" />
+        <rect x="10" y="9" width="4" height="3" fill="#1F5B3D" />
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">{PROFILE.name}</span>
+        <span class="brand-role">{PROFILE.role}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" href="/#work">
+            Work
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/#capabilities">
+            Capabilities
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/lab/" aria-current={isLabActive ? 'page' : undefined}>
+            Lab
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/#about">
+            About
+          </a>
+        </li>
+        <li>
+          <a class="nav-link nav-link--accent" href="/#contact">
+            Contact
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

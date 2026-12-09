@@ -1,0 +1,107 @@
+@layer reset, tokens, base, layout, components;
+
+@layer layout {
+  .page-frame {
+    inline-size: min(100% - (2 * var(--gutter)), var(--container-max));
+    margin-inline: auto;
+  }
+
+  .band {
+    padding-block: clamp(2.4rem, 1.5rem + 3.6vw, 4.75rem);
+    border-block-end: 1.5px solid var(--ink);
+    scroll-margin-block-start: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .band,
+    .open-spread,
+    .ledger-band,
+    .dark-band {
+      scroll-margin-block-start: 5rem;
+    }
+  }
+
+  .band--tight {
+    padding-block: clamp(2.1rem, 1.3rem + 3vw, 4rem);
+  }
+
+  .band--last {
+    border-block-end: none;
+  }
+
+  /* Prevent grid blowouts on 320px viewports */
+  :where(
+      .poster-hero__grid,
+      .bench-deck__grid,
+      .project-01__layout,
+      .project-01__lower,
+      .project-02__grid,
+      .capabilities-grid,
+      .about-grid,
+      .contact-grid,
+      .margin-errata-band__grid,
+      .ledger-split,
+      .case-study__body-grid
+    )
+    > * {
+    min-inline-size: 0;
+  }
+
+  .capabilities-grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 42rem) {
+    .capabilities-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-6);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .capabilities-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+
+  .about-grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .about-grid {
+      grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  @media (min-width: 54rem) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-7);
+    }
+  }
+
+  .case-study__body-grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  @media (min-width: 58rem) {
+    .case-study__body-grid {
+      grid-template-columns: 15.5rem minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+}

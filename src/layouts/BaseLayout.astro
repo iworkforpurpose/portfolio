@@ -1,0 +1,58 @@
+---
+import bricolageLatinWoff2 from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
+import plexSans400Woff2 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import plexMono400Woff2 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import '../styles/fonts.css';
+import '../styles/layers.css';
+import '../styles/reset.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/lab.css';
+import '../styles/craft.css';
+import { SITE_META } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  enableInspectRoot?: boolean;
+}
+
+const {
+  title = SITE_META.title,
+  description = SITE_META.description,
+  ogType = 'website',
+  enableInspectRoot = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-inspect-mode={enableInspectRoot ? 'build' : undefined}
+  data-inspection-root={enableInspectRoot ? '' : undefined}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content={SITE_META.robots} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={bricolageLatinWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={plexSans400Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={plexMono400Woff2} crossorigin />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main-content">
+      Skip to main content
+    </a>
+    <slot />
+    <script src="../scripts/press.ts"></script>
+  </body>
+</html>

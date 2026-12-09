@@ -1,0 +1,103 @@
+---
+import { ARCH_MODULES, DEFAULT_ARCH_MODULE } from '../../lib/lab/architecture-explorer';
+---
+
+<section class="lab-explorer" aria-labelledby="arch-explorer-heading">
+  <div class="lab-explorer__head">
+    <div>
+      <span class="section-kicker">SYSTEMS EXPLORER // ILLUSTRATIVE PIPELINE</span>
+      <h2 id="arch-explorer-heading" class="section-title">
+        Anatomy of a streaming voice loop
+      </h2>
+    </div>
+  </div>
+
+  <div class="chassis-panel" data-arch-explorer>
+    <div class="bench-deck__plate-bar">
+      <div class="bench-deck__plate-title">
+        <span class="screw-dot" aria-hidden="true"></span>
+        <span>PIPELINE INSPECTOR // GENERIC ARCHITECTURE</span>
+      </div>
+      <div class="bench-deck__plate-meta">
+        <span>CONTROL PLANE + MEDIA WORKER</span>
+        <span class="screw-dot" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="arch-instruction">Select a module to inspect its failure boundary.</p>
+    <div class="arch-nodes" role="group" aria-label="Voice architecture modules">
+      {ARCH_MODULES.map((mod) => (
+        <button
+          type="button"
+          class:list={['deck-key arch-node-btn', mod.isOptionalBranch && 'arch-node-btn--branch']}
+          aria-pressed={mod.id === DEFAULT_ARCH_MODULE.id ? 'true' : 'false'}
+          data-arch-module={mod.id}
+        >
+          <span class="deck-key__pip" aria-hidden="true" />
+          <span class="arch-node-btn__text">
+            <span class="arch-node-btn__code">
+              {mod.code}
+              {mod.isOptionalBranch ? ' · BRANCH' : ''}
+            </span>
+            <span>{mod.name}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <div class="crt-bezel">
+      <div class="crt-screen">
+        <div class="crt-hud">
+          <span class="crt-hud__ch" role="status" data-arch-title>
+            {DEFAULT_ARCH_MODULE.code} // {DEFAULT_ARCH_MODULE.name.toUpperCase()}
+          </span>
+          <span class="crt-hud__state--build" data-arch-plane>
+            {DEFAULT_ARCH_MODULE.plane}
+          </span>
+        </div>
+
+        <dl class="arch-specs">
+          <div class="arch-specs__row">
+            <dt>Purpose</dt>
+            <dd data-arch-purpose>{DEFAULT_ARCH_MODULE.purpose}</dd>
+          </div>
+          <div class="arch-specs__row">
+            <dt>Failure mode</dt>
+            <dd class="arch-specs__warn" data-arch-failure>
+              {DEFAULT_ARCH_MODULE.failureMode}
+            </dd>
+          </div>
+          <div class="arch-specs__row">
+            <dt>Approach</dt>
+            <dd data-arch-approach>{DEFAULT_ARCH_MODULE.approach}</dd>
+          </div>
+          <div class="arch-specs__row">
+            <dt>Tradeoff</dt>
+            <dd data-arch-tradeoff>{DEFAULT_ARCH_MODULE.tradeoff}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <details class="voice-failure-notes">
+      <summary>How to read this pipeline</summary>
+      <div
+        class="arch-diagram-strip"
+        aria-label="Control plane vs media worker architecture overview"
+      >
+        <div class="arch-plane arch-plane--control">
+          <span class="arch-plane__label">CONTROL PLANE</span>
+          <span class="arch-plane__detail">Immutable version config, rules &amp; deadlines</span>
+        </div>
+        <div class="arch-plane arch-plane--worker">
+          <span class="arch-plane__label">MEDIA WORKER</span>
+          <span class="arch-plane__detail">Real-time streaming audio, timing &amp; recovery</span>
+        </div>
+      </div>
+
+      <p>
+        Knowledge retrieval and business actions run on conditional branches. A turn can complete
+        without using either branch.
+      </p>
+    </details>
+  </div>
+</section>

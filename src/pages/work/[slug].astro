@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+
+export const getStaticPaths = (async () => {
+  const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, idx) => {
+    const nextEntry = entries.length > 1 ? entries[(idx + 1) % entries.length] : undefined;
+    return {
+      params: { slug: entry.id },
+      props: { entry, nextEntry },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { entry, nextEntry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<CaseStudyLayout entry={entry} nextEntry={nextEntry}>
+  <Content />
+</CaseStudyLayout>

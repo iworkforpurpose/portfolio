@@ -1,0 +1,62 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import LabNavigation from '../components/lab/LabNavigation.astro';
+import SimulationNotice from '../components/lab/SimulationNotice.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  kicker: string;
+  heading: string;
+  lead: string;
+  backHref?: string;
+  backLabel?: string;
+  showHeaderNavigation?: boolean;
+}
+
+const {
+  title,
+  description,
+  kicker,
+  heading,
+  lead,
+  backHref = '/lab/',
+  backLabel = 'Back to Interactive Lab',
+  showHeaderNavigation = true,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <SiteHeader />
+
+  <main id="main-content" tabindex="-1">
+    <header class="lab-header">
+      <div class="page-frame lab-header__inner">
+        <div class="case-study__crumb-row">
+          <a class="case-study__back" href={backHref}>
+            <span aria-hidden="true">&larr;</span>
+            <span>{backLabel}</span>
+          </a>
+          <span class="edition-tag">{kicker}</span>
+        </div>
+
+        <div class="lab-header__title-block">
+          <h1 class="lab-header__title">{heading}</h1>
+          <p class="hero-intro">{lead}</p>
+        </div>
+
+        {showHeaderNavigation && <LabNavigation />}
+
+        <SimulationNotice />
+      </div>
+    </header>
+
+    <div class="lab-body">
+      <slot />
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

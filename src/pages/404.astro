@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout
+  title="404 // Page Not Found | Vighnesh Nama"
+  description="The requested route does not exist on this site. Return to the homepage or open a published case study."
+>
+  <SiteHeader />
+
+  <main id="main-content" tabindex="-1">
+    <section class="not-found" aria-labelledby="not-found-heading">
+      <div class="page-frame not-found__inner">
+        <div class="not-found__code-row">
+          <span class="edition-tag">ERRATA // ROUTE 404</span>
+          <span class="status-stamp status-stamp--persimmon">Signal unresolved</span>
+        </div>
+
+        <svg
+          class="not-found__glyph"
+          viewBox="0 0 120 44"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <rect width="120" height="44" fill="#ECE6D9" />
+          <rect x="6" y="21" width="38" height="3" fill="#182026" />
+          <rect x="44" y="15" width="4" height="15" fill="#182026" />
+          <rect
+            x="52"
+            y="10"
+            width="16"
+            height="24"
+            fill="#FAECE7"
+            stroke="#B83214"
+            stroke-width="2"
+          />
+          <rect x="58" y="15" width="4" height="8" fill="#B83214" />
+          <rect x="58" y="26" width="4" height="4" fill="#B83214" />
+          <rect x="74" y="21" width="12" height="3" fill="#B83214" opacity="0.45" />
+          <rect x="92" y="21" width="22" height="3" fill="#B83214" opacity="0.25" />
+        </svg>
+
+        <h1 id="not-found-heading" class="not-found__title">
+          This page does not exist.
+        </h1>
+        <p class="hero-intro">
+          The URL may have moved or been mistyped. Return to the main folio or inspect one of the
+          published case studies below.
+        </p>
+
+        <div class="action-row">
+          <a class="btn-keycap btn-keycap--primary" href="/">
+            <span aria-hidden="true">&larr;</span>
+            <span>Return to homepage</span>
+          </a>
+          <a class="btn-keycap btn-keycap--secondary" href="/work/conversational-ai/">
+            <span>Case 01: Conversational AI</span>
+          </a>
+          <a class="btn-keycap btn-keycap--secondary" href="/work/vendor-policy-intelligence/">
+            <span>Case 02: Vendor Policy Intelligence</span>
+          </a>
+          <a class="btn-keycap btn-keycap--secondary" href="/#contact">
+            <span>Contact</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

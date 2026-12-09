@@ -1,0 +1,263 @@
+---
+import LabLayout from '../../layouts/LabLayout.astro';
+import {
+  POLICY_CASES,
+  SYNTHETIC_POLICY_QUESTION,
+  createInitialEvidenceState,
+} from '../../lib/lab/evidence-extraction';
+
+const initialState = createInitialEvidenceState();
+---
+
+<LabLayout
+  title="Lab 03 // Evidence Extraction & Uncertainty | Vighnesh Nama"
+  description="Hard-coded synthetic illustration showing how evidence-aware document extraction separates explicit scope, vague uncertainty, and potential cross-clause conflicts."
+  kicker="LAB 03 // EVIDENCE EXTRACTION & UNCERTAINTY"
+  heading="What happens when evidence is missing?"
+  lead="Can a policy extraction system quote what a synthetic clause actually supports, abstain cleanly on vague wording, and flag potential conflicts without guessing?"
+>
+  <div class="page-frame lab-body">
+    <section
+      class="chassis-panel"
+      data-lab-evidence-extraction
+      aria-label="Evidence Extraction and Uncertainty Simulator"
+    >
+      <div class="bench-deck__plate-bar">
+        <div class="bench-deck__plate-title">
+          <span class="screw-dot" aria-hidden="true"></span>
+          <span>CURIOSITY MACHINE // LAB-03</span>
+        </div>
+        <div class="bench-deck__plate-meta">
+          <span>HARD-CODED SYNTHETIC ILLUSTRATION · NOT A MODEL OR LEGAL CONCLUSION</span>
+          <span class="screw-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="lab-01-grid">
+        <!-- Left Console: Synthetic Case + Product Scope + Extraction Mode + Source Clauses -->
+        <div class="bench-deck__bay">
+          <div class="lab-caller-card">
+            <span class="lab-caller-card__label">SYNTHETIC POLICY QUERY</span>
+            <p class="lab-caller-card__quote">"{SYNTHETIC_POLICY_QUESTION}"</p>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">01. SELECT SYNTHETIC POLICY CASE</span>
+            <div class="lab-key-row" role="group" aria-label="Select synthetic vendor policy case">
+              {POLICY_CASES.map((item) => (
+                <button
+                  type="button"
+                  class="deck-key"
+                  aria-pressed={item.id === initialState.caseId ? 'true' : 'false'}
+                  data-policy-case={item.id}
+                >
+                  <span class="deck-key__pip" aria-hidden="true"></span>
+                  <span>
+                    {item.code}: {item.label}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">02. TARGET PRODUCT SCOPE (TESTS EXTRAPOLATION)</span>
+            <div class="lab-key-row" role="group" aria-label="Select target product tier scope">
+              <button type="button" class="deck-key" aria-pressed="true" data-target-scope="all">
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>All Products (General)</span>
+              </button>
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="false"
+                data-target-scope="business"
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Business Plan</span>
+              </button>
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="false"
+                data-target-scope="consumer"
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Consumer / Free</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">03. EXTRACTION DISCIPLINE</span>
+            <div class="lab-key-row" role="group" aria-label="Toggle extraction discipline mode">
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="true"
+                data-extractor-mode="evidence-aware"
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Evidence-Aware Schema</span>
+              </button>
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="false"
+                data-extractor-mode="naive"
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Naive Binary Guesser</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">04. INSPECT QUOTED SYNTHETIC CLAUSES</span>
+            <div
+              class="lab-trace-list"
+              role="group"
+              aria-label="Inspect quoted synthetic policy clauses"
+              data-clause-buttons
+            >
+              {initialState.clauses.map((clause) => (
+                <button
+                  type="button"
+                  class="deck-key lab-clause-btn"
+                  aria-pressed={clause.id === initialState.selectedClause.id ? 'true' : 'false'}
+                  data-clause-id={clause.id}
+                >
+                  <span class="deck-key__pip" aria-hidden="true"></span>
+                  <span class="lab-clause-btn__stack">
+                    <span>{clause.sourceLabel}</span>
+                    <span class="lab-clause-btn__quote">"{clause.quote}"</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn-keycap btn-keycap--secondary" data-evidence-reset>
+              Reset Bench
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Readout: Scoped Classification vs. Naive Comparison + Quoted Evidence -->
+        <div class="bench-deck__bay">
+          <div class="crt-bezel">
+            <div class="crt-screen">
+              <div class="crt-hud">
+                <span class="crt-hud__ch" data-evidence-hud-mode>
+                  MODE: EVIDENCE-AWARE SCHEMA
+                </span>
+                <span class="crt-hud__state--build" style="display:inline;" data-evidence-hud-code>
+                  {initialState.statusCode}
+                </span>
+              </div>
+
+              <div class="lab-evidence-verdict">
+                <span class="lab-evidence-verdict__label">
+                  ACTIVE SYSTEM VERDICT (ILLUSTRATIVE)
+                </span>
+                <span
+                  class="lab-evidence-verdict__value"
+                  data-tone="moss"
+                  data-evidence-status-label
+                >
+                  {initialState.statusLabel}
+                </span>
+              </div>
+
+              <div class="lab-compare-grid">
+                <div class="lab-compare-box">
+                  <span class="lab-compare-box__tag">EVIDENCE-AWARE OUTPUT</span>
+                  <p class="lab-compare-box__text" data-evidence-aware-output>
+                    {initialState.evidenceOutput}
+                  </p>
+                </div>
+
+                <div class="lab-compare-box lab-compare-box--naive">
+                  <span class="lab-compare-box__tag">NAIVE OVERGENERALIZED ANSWER</span>
+                  <p class="lab-compare-box__text" data-evidence-naive-output>
+                    {initialState.naiveOutput}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-status-bar" role="status" aria-live="polite" data-evidence-summary>
+            {initialState.nonvisualSummary}
+          </div>
+
+          <ul class="lab-trace-list">
+            <li class="lab-trace-item" data-tone="moss" data-evidence-clause-card>
+              <span class="lab-trace-item__code" data-clause-verdict-title>
+                INSPECTED CLAUSE · {initialState.selectedClause.sourceLabel.toUpperCase()}
+              </span>
+              <span data-clause-verdict-text>
+                {initialState.selectedClause.groundingVerdict}:{' '}
+                {initialState.selectedClause.inspectionNote}
+              </span>
+            </li>
+            <li class="lab-trace-item" data-tone="ink">
+              <span class="lab-trace-item__code">WHY THIS CLASSIFICATION APPLIES</span>
+              <span data-evidence-why>{initialState.reasoningWhy}</span>
+            </li>
+            <li class="lab-trace-item" data-tone="persimmon">
+              <span class="lab-trace-item__code">UNSUPPORTED CONCLUSION RISK</span>
+              <span data-evidence-failure-flag>{initialState.activeFailureFlag}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="lab-explainer"
+      aria-label="Evidence grounding, uncertainty and scope boundaries"
+    >
+      <div class="lab-explainer__col">
+        <span class="section-kicker">DISCIPLINED ABSTENTION</span>
+        <h2 class="section-title">Why "unknown" beats guessing</h2>
+        <ul>
+          <li>
+            <strong>Preserve product scope:</strong> A clause covering business customer content
+            does not answer what happens on consumer or preview tiers. Scope metadata must travel
+            with the verdict.
+          </li>
+          <li>
+            <strong>Treat vague phrasing honestly:</strong> Language such as "provide and improve
+            our services" makes no explicit training commitment. A disciplined schema returns{' '}
+            <code>unknown</code> rather than inventing a boolean answer.
+          </li>
+          <li>
+            <strong>Flag tension instead of declaring contradiction:</strong> Opposite clauses in a
+            business addendum and general policy may simply reflect scope precedence. Flag the
+            tension for human review rather than claiming a confirmed contradiction.
+          </li>
+        </ul>
+      </div>
+
+      <div class="lab-explainer__col">
+        <span class="section-kicker">SYNTHETIC SCOPE BOUNDARY</span>
+        <h2 class="section-title">What this instrument is not</h2>
+        <p>
+          Every source quote and classification in Lab 03 is hard-coded synthetic behavior built to
+          illustrate schema design from the{' '}
+          <a href="/work/vendor-policy-intelligence/">Vendor Policy Intelligence</a> case study.
+        </p>
+        <p>
+          This simulation is not a live extraction model, does not provide legal conclusions, and
+          does not claim or measure real-world model accuracy.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import '../../scripts/lab/evidence-extraction';
+  </script>
+</LabLayout>

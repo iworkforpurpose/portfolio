@@ -1,0 +1,274 @@
+---
+import LabLayout from '../../layouts/LabLayout.astro';
+import {
+  SYNTHETIC_CALLER_UTTERANCE,
+  createInitialAuthorityState,
+} from '../../lib/lab/action-authority';
+
+const initialState = createInitialAuthorityState('validated', 'available');
+---
+
+<LabLayout
+  title="Lab 01 // Agent Authorization & Safe Tool Execution | Vighnesh Nama"
+  description="Interactive browser simulation demonstrating why an AI model proposal must be separated from backend booking authority, capacity validation and replay safety."
+  kicker="LAB 01 // ACTION AUTHORITY GATE"
+  heading="Can we trust the agent?"
+  lead="Should tentative spoken intent trigger a booking right away, or remain a draft proposal until explicit confirmation, authorization and capacity checks pass?"
+>
+  <div class="page-frame lab-body">
+    <section
+      class="chassis-panel"
+      data-lab-action-authority
+      aria-label="Agent Action Authority Simulator"
+    >
+      <div class="bench-deck__plate-bar">
+        <div class="bench-deck__plate-title">
+          <span class="screw-dot" aria-hidden="true"></span>
+          <span>CURIOSITY MACHINE // LAB-01</span>
+        </div>
+        <div class="bench-deck__plate-meta">
+          <span>AUTHORIZATION, CAPACITY &amp; REPLAY GATE</span>
+          <span class="screw-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="lab-01-grid">
+        <!-- Left Console: Synthetic Utterance + Mode/Slot + Action Keybed -->
+        <div class="bench-deck__bay">
+          <div class="lab-caller-card">
+            <span class="lab-caller-card__label">SYNTHETIC CALLER INPUT</span>
+            <p class="lab-caller-card__quote">"{SYNTHETIC_CALLER_UTTERANCE}"</p>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">EXECUTION POLICY (SWITCHING RESETS STATE)</span>
+            <div class="lab-key-row" role="group" aria-label="Select execution policy mode">
+              <button type="button" class="deck-key" aria-pressed="true" data-lab-mode="validated">
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Validated Gate</span>
+              </button>
+              <button type="button" class="deck-key" aria-pressed="false" data-lab-mode="naive">
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Naive (Unchecked)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">SIMULATED CALLER AUTHORIZATION</span>
+            <div
+              class="lab-key-row"
+              role="group"
+              aria-label="Toggle simulated caller authorization policy"
+            >
+              <button type="button" class="deck-key" aria-pressed="true" data-lab-auth="allowed">
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Authorized</span>
+              </button>
+              <button type="button" class="deck-key" aria-pressed="false" data-lab-auth="denied">
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>Denied (Policy Block)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">
+              EXTERNAL CALENDAR AVAILABILITY (SEPARATE FROM OCCUPANCY)
+            </span>
+            <div
+              class="lab-key-row"
+              role="group"
+              aria-label="Toggle external calendar slot availability"
+            >
+              <button type="button" class="deck-key" aria-pressed="true" data-lab-slot="available">
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>External Open</span>
+              </button>
+              <button
+                type="button"
+                class="deck-key"
+                aria-pressed="false"
+                data-lab-slot="unavailable"
+              >
+                <span class="deck-key__pip" aria-hidden="true"></span>
+                <span>External Conflict</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">COMMAND BUS</span>
+            <div class="lab-key-row--steps">
+              <button type="button" class="btn-keycap btn-keycap--primary" data-action-send>
+                1. Send Tentative Request
+              </button>
+              <button type="button" class="deck-key" disabled data-action-confirm>
+                2. Caller Confirms
+              </button>
+              <button type="button" class="deck-key" disabled data-action-cancel>
+                3. Cancel Pending Proposal
+              </button>
+              <button type="button" class="deck-key" disabled data-action-replay>
+                4. Simulate Retry Replay
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn-keycap btn-keycap--secondary" data-action-reset>
+              Reset Bench
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Readout: Recessed CRT Matrix + Live Text Summary & Trace -->
+        <div class="bench-deck__bay">
+          <div class="crt-bezel">
+            <div class="crt-screen">
+              <div class="crt-hud">
+                <span class="crt-hud__ch" data-hud-mode>
+                  MODE: VALIDATED GATE
+                </span>
+                <span class="crt-hud__state--build" data-hud-auth>
+                  AUTH: ALLOWED
+                </span>
+                <span class="crt-hud__state--build" data-hud-slot>
+                  EXT: OPEN
+                </span>
+              </div>
+
+              <div class="lab-crt-counters lab-crt-counters--4">
+                <div class="lab-counter">
+                  <span class="lab-counter__label">PROPOSALS</span>
+                  <span class="lab-counter__value" data-count-proposals>
+                    {initialState.proposalCount}
+                  </span>
+                </div>
+                <div class="lab-counter">
+                  <span class="lab-counter__label">COMMITS</span>
+                  <span class="lab-counter__value" data-count-commits data-alert="false">
+                    {initialState.commitCount}
+                  </span>
+                </div>
+                <div class="lab-counter">
+                  <span class="lab-counter__label">OCCUPANCY</span>
+                  <span class="lab-counter__value" data-count-occupancy data-alert="false">
+                    {initialState.occupiedSlots}/{initialState.slotCapacity}
+                  </span>
+                </div>
+                <div class="lab-counter">
+                  <span class="lab-counter__label">REPLAY HITS</span>
+                  <span class="lab-counter__value" data-count-replays>
+                    {initialState.replayCount}
+                  </span>
+                </div>
+              </div>
+
+              <div class="lab-gate-list" aria-label="Verification gate statuses">
+                <div class="lab-gate-item">
+                  <span class="lab-gate-item__name">CONFIRMATION</span>
+                  <span class="lab-gate-item__status" data-tone="neutral" data-gate-confirmation>
+                    {initialState.gates.confirmation}
+                  </span>
+                </div>
+                <div class="lab-gate-item">
+                  <span class="lab-gate-item__name">AUTHORIZATION</span>
+                  <span class="lab-gate-item__status" data-tone="neutral" data-gate-authorization>
+                    {initialState.gates.authorization}
+                  </span>
+                </div>
+                <div class="lab-gate-item">
+                  <span class="lab-gate-item__name">CAPACITY LOCK</span>
+                  <span class="lab-gate-item__status" data-tone="neutral" data-gate-capacity>
+                    {initialState.gates.capacity}
+                  </span>
+                </div>
+                <div class="lab-gate-item">
+                  <span class="lab-gate-item__name">IDEMPOTENCY</span>
+                  <span class="lab-gate-item__status" data-tone="neutral" data-gate-idempotency>
+                    {initialState.gates.idempotency}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-status-bar" role="status" aria-live="polite" data-lab-status>
+            {initialState.summary}
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">SIMULATED SIDE EFFECTS (FAKE CALENDAR STATE)</span>
+            <ul class="lab-bookings-list" data-lab-bookings>
+              <li class="lab-trace-item" data-tone="ink">
+                Zero simulated side effects committed.
+              </li>
+            </ul>
+          </div>
+
+          <div class="lab-control-group">
+            <span class="bench-deck__label">EXECUTION TRACE</span>
+            <ul class="lab-trace-list" data-lab-trace>
+              {initialState.trace.map((entry) => (
+                <li class="lab-trace-item" data-tone={entry.tone}>
+                  <span class="lab-trace-item__code">{entry.code}</span>
+                  <span>{entry.message}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-explainer" aria-label="Engineering tradeoffs behind agent action gating">
+      <div class="lab-explainer__col">
+        <span class="section-kicker">WHY CONFIRMATION ALONE FALLS SHORT</span>
+        <h2 class="section-title">Proposal is not permission</h2>
+        <p>
+          In naive voice integrations, a language model outputs a booking tool call whenever speech
+          mentions a day and time. Even phrases like "maybe tomorrow at 3" look close enough to
+          execute immediately if tool schema parsing runs unchecked.
+        </p>
+        <p>
+          Spoken confirmation fixes tentative intent, yet still cannot protect state on its own: two
+          callers may try to reserve the same slot concurrently, permissions might restrict that
+          calendar action, or an audio transport hiccup can replay the exact same request twice.
+        </p>
+      </div>
+
+      <div class="lab-explainer__col">
+        <span class="section-kicker">GUARDRAILS &amp; TRADEOFFS</span>
+        <h2 class="section-title">Safe write path checklist</h2>
+        <ul>
+          <li>
+            <strong>Readback before write:</strong> Keep LLM calls as non-binding draft proposals
+            until callers respond explicitly after a spoken readback.
+          </li>
+          <li>
+            <strong>Server-side authorization:</strong> Verify policy permissions downstream instead
+            of trusting prompt context instructions.
+          </li>
+          <li>
+            <strong>Transactional capacity lock:</strong> Check both external calendar availability
+            and actual committed occupancy atomically before commit so independent requests cannot
+            overbook a filled slot.
+          </li>
+          <li>
+            <strong>Proposal vs. commit cancellation:</strong> Cancelling a pending draft discards
+            only the unconfirmed proposal without altering already-committed reservations.
+          </li>
+          <li>
+            <strong>Idempotent operation keys:</strong> Attach deterministic operation IDs so
+            network retries return the original confirmation without booking twice.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import '../../scripts/lab/action-authority';
+  </script>
+</LabLayout>

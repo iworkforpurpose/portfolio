@@ -1,0 +1,181 @@
+---
+---
+
+<figure class="pixel-specimen">
+  <svg
+    class="pixel-specimen__svg"
+    viewBox="0 0 420 112"
+    shape-rendering="crispEdges"
+    data-voice-plate
+    role="img"
+    aria-label="1-bit pixel timeline showing caller request, silent gap, agent speech, caller backchannel haan cue, and turn-taking gate outcome"
+  >
+    <rect width="420" height="112" fill="#ECE6D9" />
+    <!-- Subtle time ruler ticks -->
+    <rect x="14" y="58" width="392" height="2" fill="#182026" opacity="0.22" />
+    <rect x="14" y="96" width="392" height="1" fill="#182026" opacity="0.28" />
+    <rect x="14" y="93" width="2" height="6" fill="#182026" opacity="0.45" />
+    <rect x="112" y="93" width="2" height="6" fill="#182026" opacity="0.45" />
+    <rect x="210" y="93" width="2" height="6" fill="#182026" opacity="0.45" />
+    <rect x="308" y="93" width="2" height="6" fill="#182026" opacity="0.45" />
+    <rect x="404" y="93" width="2" height="6" fill="#182026" opacity="0.45" />
+
+    <!-- Stage 1: Caller speaking -->
+    <text
+      x="16"
+      y="16"
+      font-family="IBM Plex Mono, monospace"
+      font-size="8.5"
+      font-weight="600"
+      fill="#182026"
+    >
+      01 CALLER REQUEST
+    </text>
+    <rect x="18" y="44" width="6" height="30" fill="#182026" />
+    <rect x="28" y="34" width="6" height="50" fill="#182026" />
+    <rect x="38" y="28" width="6" height="62" fill="#182026" />
+    <rect x="48" y="38" width="6" height="42" fill="#182026" />
+    <rect x="58" y="30" width="6" height="58" fill="#182026" />
+    <rect x="68" y="42" width="6" height="34" fill="#182026" />
+    <rect x="78" y="48" width="6" height="22" fill="#182026" />
+
+    <!-- Stage 2: End-of-turn pause -->
+    <rect x="94" y="55" width="20" height="6" fill="#1F5B3D" />
+
+    <!-- Stage 3: Agent starts speaking -->
+    <text
+      x="122"
+      y="16"
+      font-family="IBM Plex Mono, monospace"
+      font-size="8.5"
+      font-weight="600"
+      fill="#1F5B3D"
+    >
+      02 AGENT
+    </text>
+    <rect x="126" y="40" width="6" height="38" fill="#1F5B3D" />
+    <rect x="136" y="30" width="6" height="58" fill="#1F5B3D" />
+    <rect x="146" y="34" width="6" height="50" fill="#1F5B3D" />
+    <rect x="156" y="28" width="6" height="62" fill="#1F5B3D" />
+
+    <!-- Stage 4: Caller acknowledgement "haan" -->
+    <rect x="172" y="4" width="44" height="16" fill="#B83214" />
+    <text
+      x="194"
+      y="15"
+      text-anchor="middle"
+      font-family="IBM Plex Mono, monospace"
+      font-size="8.5"
+      font-weight="600"
+      fill="#FBF9F4"
+    >
+      "HAAN"
+    </text>
+    <rect x="180" y="32" width="6" height="54" fill="#B83214" />
+    <rect x="190" y="24" width="6" height="70" fill="#B83214" />
+    <rect x="200" y="38" width="6" height="42" fill="#B83214" />
+
+    <!-- Build mode outcome: agent continues calmly to action check -->
+    <g class="diagram-layer--build-only">
+      <text
+        x="234"
+        y="16"
+        font-family="IBM Plex Mono, monospace"
+        font-size="8.5"
+        font-weight="600"
+        fill="#1F5B3D"
+      >
+        03 CLEAN COMPLETION
+      </text>
+      <rect x="224" y="34" width="6" height="50" fill="#1F5B3D" />
+      <rect x="234" y="28" width="6" height="62" fill="#1F5B3D" />
+      <rect x="244" y="38" width="6" height="42" fill="#1F5B3D" />
+      <rect x="254" y="34" width="6" height="50" fill="#1F5B3D" />
+      <rect x="272" y="44" width="6" height="30" fill="#182026" />
+      <rect x="282" y="36" width="6" height="46" fill="#182026" />
+      <rect x="292" y="42" width="6" height="34" fill="#182026" />
+      <rect
+        x="316"
+        y="34"
+        width="88"
+        height="46"
+        fill="#E6F0EA"
+        stroke="#1F5B3D"
+        stroke-width="2"
+      />
+      <text
+        x="360"
+        y="54"
+        text-anchor="middle"
+        font-family="IBM Plex Mono, monospace"
+        font-size="9"
+        font-weight="600"
+        fill="#1F5B3D"
+      >
+        GATE: PASS
+      </text>
+      <text
+        x="360"
+        y="68"
+        text-anchor="middle"
+        font-family="IBM Plex Sans, sans-serif"
+        font-size="8.5"
+        fill="#182026"
+      >
+        Reply intact
+      </text>
+    </g>
+
+    <!-- Break mode outcome: naive VAD cuts agent & triggers collision -->
+    <g class="diagram-layer--break">
+      <text
+        x="234"
+        y="16"
+        font-family="IBM Plex Mono, monospace"
+        font-size="8.5"
+        font-weight="600"
+        fill="#B83214"
+      >
+        03 FALSE INTERRUPTION
+      </text>
+      <rect x="214" y="22" width="3" height="72" fill="#B83214" />
+      <rect x="224" y="54" width="16" height="6" fill="#B83214" opacity="0.35" />
+      <rect x="248" y="54" width="16" height="6" fill="#B83214" opacity="0.35" />
+      <rect x="272" y="54" width="16" height="6" fill="#B83214" opacity="0.35" />
+      <rect
+        x="304"
+        y="32"
+        width="102"
+        height="50"
+        fill="#FAECE7"
+        stroke="#B83214"
+        stroke-width="2"
+      />
+      <text
+        x="355"
+        y="52"
+        text-anchor="middle"
+        font-family="IBM Plex Mono, monospace"
+        font-size="9"
+        font-weight="600"
+        fill="#B83214"
+      >
+        FAULT: CUT-IN
+      </text>
+      <text
+        x="355"
+        y="67"
+        text-anchor="middle"
+        font-family="IBM Plex Sans, sans-serif"
+        font-size="8.5"
+        fill="#182026"
+      >
+        Reply cut short
+      </text>
+    </g>
+  </svg>
+  <figcaption class="pixel-specimen__caption">
+    1-bit conversational timeline: backchannel acknowledgements ("haan") test whether listening
+    logic halts speech prematurely.
+  </figcaption>
+</figure>

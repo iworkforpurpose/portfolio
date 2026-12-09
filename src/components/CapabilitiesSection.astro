@@ -1,0 +1,31 @@
+---
+import { CAPABILITIES } from '../data/portfolio';
+---
+
+<section id="capabilities" class="band band--tight" aria-labelledby="capabilities-heading">
+  <div class="page-frame">
+    <div class="section-head section-head--compact">
+      <span class="section-kicker">02 // CAPABILITIES</span>
+      <h2 id="capabilities-heading" class="section-title">
+        {CAPABILITIES.heading}
+      </h2>
+      <p class="section-subtitle">{CAPABILITIES.intro}</p>
+    </div>
+
+    <div class="capabilities-grid">
+      {CAPABILITIES.groups.map((group) => (
+        <div class="capability-col">
+          <div class="capability-col__head">
+            <span class="capability-col__code">{group.code}</span>
+            <h3 class="capability-col__title">{group.heading}</h3>
+          </div>
+          <ul class="capability-list">
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

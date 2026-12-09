@@ -1,0 +1,103 @@
+---
+import LabLayout from '../../layouts/LabLayout.astro';
+import LabNavigation from '../../components/lab/LabNavigation.astro';
+import ArchitectureExplorer from '../../components/lab/ArchitectureExplorer.astro';
+---
+
+<LabLayout
+  title="Interactive Lab | Vighnesh Nama"
+  description="Deterministic browser simulations built to probe failure boundaries in agentic tool execution, conversational turn-taking and document uncertainty."
+  kicker="CURIOSITY MACHINE // INTERACTIVE LAB"
+  heading="Hands-on reliability experiments"
+  lead="Interactive instruments that let you trigger real failure scenarios safely in your browser and inspect how engineering boundaries hold or break."
+  backHref="/"
+  backLabel="Back to homepage"
+  showHeaderNavigation={false}
+>
+  <div class="page-frame lab-index">
+    <ArchitectureExplorer />
+    <LabNavigation />
+
+    <section class="lab-catalogue-section" aria-labelledby="lab-experiments-heading">
+      <div class="section-head section-head--compact">
+        <span class="section-kicker">EXPERIMENTS // DETERMINISTIC SIMULATIONS</span>
+        <h2 id="lab-experiments-heading" class="section-title">
+          Bench experiments
+        </h2>
+        <p class="section-subtitle">
+          Each bench simulates one specific reliability boundary on synthetic inputs, with zero live
+          APIs or private client systems.
+        </p>
+      </div>
+
+      <div class="lab-cards">
+        <article class="lab-card">
+          <div class="lab-card__meta">
+            <span class="section-kicker">LAB 01 // ACTION AUTHORITY</span>
+            <span class="status-stamp status-stamp--moss">Interactive · Live</span>
+          </div>
+
+          <h3 class="lab-card__title">Can we trust the agent?</h3>
+          <p class="lab-card__desc">
+            Test whether a tentative spoken booking request triggers an unconfirmed reservation, how
+            confirmation interacts with authorization and slot occupancy, and what happens when
+            retries arrive with or without idempotency keys.
+          </p>
+
+          <div>
+            <a class="btn-keycap btn-keycap--primary" href="/lab/action-authority/">
+              <span>Open Lab 01 instrument</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="lab-card">
+          <div class="lab-card__meta">
+            <span class="section-kicker">LAB 02 // TURN DETECTION</span>
+            <span class="status-stamp status-stamp--moss">Interactive · Live</span>
+          </div>
+
+          <h3 class="lab-card__title">Anatomy of an awkward conversation</h3>
+          <p class="lab-card__desc">
+            Adjust illustrative end-of-turn delay (500 to 3000 ms), inspect why endpointing wait is
+            only one piece of overall latency, and toggle adaptive handling on mid-speech "haan"
+            acknowledgements.
+          </p>
+
+          <div>
+            <a class="btn-keycap btn-keycap--primary" href="/lab/turn-detection/">
+              <span>Open Lab 02 instrument</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="lab-card">
+          <div class="lab-card__meta">
+            <span class="section-kicker">LAB 03 // EVIDENCE EXTRACTION</span>
+            <span class="status-stamp status-stamp--moss">Interactive · Live</span>
+          </div>
+
+          <h3 class="lab-card__title">What happens when evidence is missing?</h3>
+          <p class="lab-card__desc">
+            Probe synthetic policy clauses across explicit scope, vague phrasing and potential
+            cross-document tension to see where naive boolean summaries fail compared to explicit
+            abstention.
+          </p>
+
+          <div>
+            <a class="btn-keycap btn-keycap--primary" href="/lab/evidence-extraction/">
+              <span>Open Lab 03 instrument</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import '../../scripts/lab/architecture-explorer';
+  </script>
+</LabLayout>

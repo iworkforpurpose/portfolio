@@ -1,0 +1,198 @@
+---
+import { DEFAULT_CRT_CHANNEL, type CrtChannelSpec } from '../../data/instrument';
+
+interface Props {
+  id?: string;
+  initialChannel?: CrtChannelSpec;
+}
+
+const { id = 'v3-crt', initialChannel = DEFAULT_CRT_CHANNEL } = Astro.props;
+---
+
+<div class="crt-bezel" id={id} data-crt-channel={initialChannel.id}>
+  <div class="crt-screen">
+    <div class="crt-hud">
+      <span class="crt-hud__ch" data-crt-label>
+        {initialChannel.hudTitle}
+      </span>
+      <span class="crt-hud__state crt-hud__state--build">BUILD</span>
+      <span class="crt-hud__state crt-hud__state--break">BREAK</span>
+    </div>
+
+    <!-- CH 00: Signal Bench & Inspection Gate -->
+    <svg
+      class="crt-scene crt-scene--loop"
+      viewBox="0 0 180 68"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+    >
+      <!-- Bench floor & guide track -->
+      <rect x="6" y="58" width="168" height="2" fill="#354C3F" />
+      <rect x="6" y="34" width="168" height="1" fill="#283B30" />
+
+      <!-- Left signal emitter console -->
+      <rect x="10" y="22" width="28" height="34" fill="#2B3E33" />
+      <rect x="12" y="24" width="24" height="30" fill="#EAF1E3" />
+      <rect x="15" y="28" width="18" height="10" fill="#18231D" />
+      <rect x="17" y="32" width="4" height="2" fill="#5AC48A" />
+      <rect x="23" y="30" width="4" height="4" fill="#5AC48A" />
+      <rect x="15" y="42" width="8" height="4" fill="#18231D" />
+      <rect x="26" y="42" width="6" height="4" fill="#5AC48A" />
+
+      <!-- Packet stream in build vs stalled pile in break -->
+      <rect x="44" y="32" width="6" height="6" fill="#EAF1E3" />
+      <rect x="54" y="32" width="6" height="6" fill="#EAF1E3" />
+
+      <!-- Model reasoning engine -->
+      <rect x="66" y="18" width="32" height="38" fill="#2B3E33" />
+      <rect x="68" y="20" width="28" height="34" fill="#EAF1E3" />
+      <rect x="73" y="25" width="6" height="6" fill="#18231D" />
+      <rect x="85" y="25" width="6" height="6" fill="#18231D" />
+      <rect x="73" y="36" width="18" height="3" fill="#18231D" />
+      <rect x="73" y="43" width="18" height="5" fill="#5AC48A" class="crt-build-only" />
+      <rect x="73" y="43" width="18" height="5" fill="#FF7A52" class="crt-break-only" />
+
+      <!-- Mechanical verification gate: Build Mode (Green open pass) -->
+      <g class="crt-build-only">
+        <rect x="104" y="32" width="10" height="4" fill="#5AC48A" />
+        <rect x="118" y="12" width="4" height="44" fill="#354C3F" />
+        <rect x="122" y="12" width="18" height="12" fill="#5AC48A" />
+        <rect x="126" y="17" width="4" height="3" fill="#18231D" />
+        <rect x="130" y="14" width="6" height="6" fill="#18231D" />
+        <rect x="122" y="32" width="14" height="4" fill="#5AC48A" />
+        <!-- Clean output bin -->
+        <rect x="142" y="28" width="26" height="28" fill="#5AC48A" />
+        <rect x="146" y="32" width="18" height="20" fill="#18231D" />
+        <rect x="150" y="38" width="10" height="8" fill="#5AC48A" />
+      </g>
+
+      <!-- Mechanical verification gate: Break Mode (Red barrier + fractured packet) -->
+      <g class="crt-break-only">
+        <rect x="102" y="28" width="6" height="6" fill="#FF7A52" />
+        <rect x="108" y="36" width="6" height="6" fill="#FF7A52" />
+        <rect x="116" y="10" width="6" height="48" fill="#FF7A52" />
+        <rect x="114" y="10" width="10" height="4" fill="#EAF1E3" />
+        <!-- Alert badge -->
+        <rect x="130" y="16" width="38" height="22" fill="#FF7A52" />
+        <rect x="133" y="19" width="32" height="16" fill="#18231D" />
+        <rect x="137" y="23" width="4" height="8" fill="#FF7A52" />
+        <rect x="145" y="23" width="8" height="2" fill="#EAF1E3" />
+        <rect x="145" y="27" width="12" height="2" fill="#EAF1E3" />
+        <rect x="130" y="42" width="38" height="14" fill="#2B3E33" />
+        <rect x="135" y="46" width="28" height="6" fill="#FF7A52" opacity="0.55" />
+      </g>
+    </svg>
+
+    <!-- CH 01: Voice Backchannel & Cut-In Scene -->
+    <svg
+      class="crt-scene crt-scene--voice"
+      viewBox="0 0 180 68"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+    >
+      <rect x="6" y="40" width="168" height="1" fill="#354C3F" />
+
+      <!-- Speaker cone on left -->
+      <rect x="10" y="26" width="8" height="16" fill="#EAF1E3" />
+      <rect x="18" y="20" width="6" height="28" fill="#5AC48A" />
+      <rect x="24" y="16" width="4" height="36" fill="#354C3F" />
+
+      <!-- Agent audio bars -->
+      <rect x="34" y="24" width="6" height="24" fill="#5AC48A" />
+      <rect x="44" y="18" width="6" height="36" fill="#5AC48A" />
+      <rect x="54" y="26" width="6" height="20" fill="#5AC48A" />
+
+      <!-- The labelled caller pulse arrives in either outcome. -->
+      <rect x="68" y="6" width="34" height="14" fill="#EAF1E3" />
+      <text x="85" y="16" text-anchor="middle" font-size="8" fill="#18231D">
+        haan
+      </text>
+      <path d="M85 20v12" stroke="#EAF1E3" stroke-dasharray="2 2" />
+
+      <!-- Build: smooth recovery + intact reply -->
+      <g class="crt-build-only">
+        <rect x="96" y="22" width="6" height="28" fill="#5AC48A" />
+        <rect x="106" y="18" width="6" height="36" fill="#5AC48A" />
+        <rect x="116" y="24" width="6" height="24" fill="#5AC48A" />
+        <rect x="126" y="28" width="6" height="16" fill="#5AC48A" />
+        <rect x="142" y="22" width="28" height="26" fill="#5AC48A" />
+        <rect x="146" y="26" width="20" height="18" fill="#18231D" />
+        <rect x="150" y="33" width="12" height="4" fill="#5AC48A" />
+      </g>
+
+      <!-- Break: false cut-in slash & stale reply dropped -->
+      <g class="crt-break-only">
+        <rect x="70" y="24" width="6" height="28" fill="#FF7A52" />
+        <rect x="80" y="26" width="6" height="24" fill="#FF7A52" />
+        <!-- Cut-in wall -->
+        <rect x="92" y="23" width="4" height="37" fill="#FF7A52" />
+        <rect x="102" y="36" width="8" height="6" fill="#2B3E33" />
+        <rect x="114" y="36" width="8" height="6" fill="#2B3E33" />
+        <rect x="126" y="36" width="8" height="6" fill="#2B3E33" />
+        <!-- Aborted alert -->
+        <rect x="142" y="20" width="28" height="28" fill="#FF7A52" />
+        <rect x="146" y="24" width="20" height="20" fill="#18231D" />
+        <rect x="154" y="27" width="4" height="8" fill="#FF7A52" />
+        <rect x="154" y="37" width="4" height="4" fill="#FF7A52" />
+      </g>
+      <path data-signal="build" pathLength="1" d="M28 39H166" />
+      <path data-signal="break" pathLength="1" d="M28 39H92" />
+      <rect x="70" y="26" width="6" height="22" fill="#EAF1E3" class="crt-build-only" />
+      <rect x="80" y="28" width="6" height="18" fill="#EAF1E3" class="crt-build-only" />
+    </svg>
+
+    <!-- CH 02: Curled Policy Contract & Handheld Pixel Loupe -->
+    <svg
+      class="crt-scene crt-scene--policy"
+      viewBox="0 0 180 68"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+    >
+      <!-- Page 1 (primary contract) -->
+      <rect x="14" y="8" width="58" height="52" fill="#EAF1E3" />
+      <rect x="62" y="8" width="10" height="10" fill="#2B3E33" />
+      <rect x="62" y="14" width="10" height="4" fill="#5AC48A" />
+      <rect x="20" y="14" width="34" height="4" fill="#18231D" />
+      <rect x="20" y="23" width="44" height="3" fill="#354C3F" />
+      <rect x="20" y="30" width="38" height="4" fill="#5AC48A" />
+      <rect x="20" y="38" width="42" height="3" fill="#354C3F" />
+      <rect x="20" y="45" width="30" height="4" fill="#FF7A52" class="crt-break-only" />
+      <rect x="20" y="45" width="30" height="4" fill="#354C3F" class="crt-build-only" />
+
+      <!-- Loupe handle + frame -->
+      <rect x="86" y="14" width="30" height="30" fill="#5AC48A" class="crt-build-only" />
+      <rect x="86" y="14" width="30" height="30" fill="#FF7A52" class="crt-break-only" />
+      <rect x="90" y="18" width="22" height="22" fill="#18231D" />
+      <rect x="112" y="42" width="10" height="10" fill="#EAF1E3" />
+      <rect x="118" y="48" width="10" height="10" fill="#EAF1E3" />
+
+      <!-- Inside loupe & verdict card -->
+      <g class="crt-build-only">
+        <rect x="94" y="26" width="14" height="4" fill="#5AC48A" />
+        <rect x="132" y="14" width="38" height="28" fill="#2B3E33" />
+        <rect x="136" y="20" width="30" height="4" fill="#5AC48A" />
+        <rect x="136" y="28" width="22" height="4" fill="#EAF1E3" />
+      </g>
+
+      <g class="crt-break-only">
+        <!-- Question mark inside loupe -->
+        <rect x="97" y="22" width="8" height="3" fill="#EAF1E3" />
+        <rect x="103" y="25" width="4" height="4" fill="#EAF1E3" />
+        <rect x="99" y="29" width="4" height="3" fill="#EAF1E3" />
+        <rect x="99" y="34" width="4" height="3" fill="#FF7A52" />
+        <!-- Tension flag -->
+        <rect x="132" y="14" width="38" height="28" fill="#FF7A52" />
+        <rect x="136" y="18" width="30" height="20" fill="#18231D" />
+        <rect x="140" y="23" width="22" height="4" fill="#FF7A52" />
+        <rect x="140" y="30" width="14" height="4" fill="#EAF1E3" />
+      </g>
+    </svg>
+
+    <span class="visually-hidden" data-crt-caption>
+      {initialChannel.caption}
+    </span>
+    <div class="crt-screen__foot">
+      <slot />
+    </div>
+  </div>
+</div>

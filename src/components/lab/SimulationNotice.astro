@@ -1,0 +1,15 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['sim-notice', compact && 'sim-notice--compact']} role="note">
+  <span class="sim-notice__tag">DETERMINISTIC SIMULATION</span>
+  <p class="sim-notice__text">
+    Runs locally on hard-coded synthetic scenarios. No real calendars, external AI APIs, audio
+    streams or private employer code.
+  </p>
+</div>

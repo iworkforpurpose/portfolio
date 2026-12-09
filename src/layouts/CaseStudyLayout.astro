@@ -1,0 +1,186 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import VoiceContinuity from '../components/VoiceContinuity.astro';
+import PixelVoiceWave from '../components/diagrams/PixelVoiceWave.astro';
+import PixelPolicyLens from '../components/diagrams/PixelPolicyLens.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  nextEntry?: CollectionEntry<'work'> | undefined;
+}
+
+const { entry, nextEntry } = Astro.props;
+const { data } = entry;
+---
+
+<BaseLayout title={data.seoTitle} description={data.seoDescription} ogType="article">
+  {data.diagramId === 'voice-wave' && <VoiceContinuity />}
+  <SiteHeader />
+
+  <main id="main-content" tabindex="-1">
+    <article class="case-study" aria-labelledby="case-study-title">
+      <header class="case-study__header">
+        <div class="page-frame case-study__header-inner">
+          <div class="case-study__crumb-row">
+            <a class="case-study__back" href="/#work">
+              <span aria-hidden="true">&larr;</span>
+              <span>Back to portfolio</span>
+            </a>
+            <span class="edition-tag">
+              CASE {data.index} · {data.categoryLabel.toUpperCase()}
+            </span>
+          </div>
+
+          <div class="case-study__hero-grid">
+            <div class="case-study__hero-copy">
+              <div class="case-study__title-block">
+                <h1 id="case-study-title" class="case-study__title">
+                  {data.title}
+                </h1>
+                <p class="hero-intro">{data.leadQuestion}</p>
+              </div>
+
+              <div class="case-study__meta-row">
+                <span
+                  class:list={['status-stamp', data.isInDevelopment && 'status-stamp--persimmon']}
+                >
+                  {data.timelineOrStatus}
+                </span>
+                <span class="case-study__scope-badge">{data.scopeBadge}</span>
+              </div>
+
+              <p class="case-study__notice" role="note">
+                {data.scopeNotice}
+              </p>
+            </div>
+
+            <div class="case-study__plate">
+              <span class="case-study__plate-tag">
+                CONCEPTUAL ILLUSTRATION // SYNTHETIC SCENARIO
+              </span>
+              {data.diagramId === 'voice-wave' && <PixelVoiceWave />}
+              {data.diagramId === 'policy-lens' && <PixelPolicyLens />}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {data.diagramId === 'voice-wave' && (
+        <section
+          id="voice-decision"
+          class="page-frame voice-decision"
+          aria-labelledby="voice-decision-title"
+        >
+          <h2 id="voice-decision-title">The turn-taking decision</h2>
+          <dl>
+            <div>
+              <dt>Observed failure</dt>
+              <dd>A short acknowledgement like “haan” can cut off the agent mid-reply.</dd>
+            </div>
+            <div>
+              <dt>Engineering decision</dt>
+              <dd>Buffer short acknowledgements and yield on sustained turn takeovers.</dd>
+            </div>
+            <div>
+              <dt>Tradeoff</dt>
+              <dd>
+                More conversation state to manage, with fewer needless interruptions in the
+                illustrative scenario.
+              </dd>
+            </div>
+          </dl>
+          <a href="#tradeoffs-and-architecture">
+            Read the engineering tradeoffs <span aria-hidden="true">↓</span>
+          </a>
+        </section>
+      )}
+
+      <div class="page-frame case-study__body-grid">
+        <aside class="case-study__rail" aria-label="Case study index">
+          <span class="section-kicker">INDEX</span>
+          <ol class="case-study__toc">
+            {data.sections.map((section) => (
+              <li>
+                <a href={`#${section.id}`}>{section.label}</a>
+              </li>
+            ))}
+          </ol>
+
+          {data.stackLabel && data.stackItems && (
+            <div class="case-study__stack-box">
+              <span class="section-kicker">{data.stackLabel}</span>
+              <ul class="interest-tags">
+                {data.stackItems.map((item) => (
+                  <li class="interest-tag">{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+
+        <div class="case-study__content">
+          <div class="case-study__prose">
+            <slot />
+          </div>
+
+          {data.implementedItems && data.plannedItems && (
+            <section
+              id="status-ledger-panel"
+              class="case-study__ledger"
+              aria-label="Implemented versus planned breakdown"
+            >
+              <div class="ledger-split">
+                <div>
+                  <h3 class="ledger-col__heading ledger-col__heading--moss">Implemented</h3>
+                  <ul class="ledger-list">
+                    {data.implementedItems.map((item) => (
+                      <li>
+                        <span class="ledger-mark ledger-mark--done" aria-hidden="true">
+                          +
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="ledger-col__heading ledger-col__heading--muted">Planned next</h3>
+                  <ul class="ledger-list">
+                    {data.plannedItems.map((item) => (
+                      <li>
+                        <span class="ledger-mark ledger-mark--next" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          )}
+
+          <nav class="case-study__footer-nav" aria-label="Case study navigation">
+            <a class="btn-keycap btn-keycap--secondary" href="/#work">
+              <span aria-hidden="true">&larr;</span>
+              <span>All selected work</span>
+            </a>
+            {nextEntry && (
+              <a class="btn-keycap btn-keycap--primary" href={`/work/${nextEntry.id}/`}>
+                <span>
+                  Next: {nextEntry.data.index} · {nextEntry.data.title}
+                </span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            )}
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter />
+  <script src="../scripts/case-chapters.ts"></script>
+</BaseLayout>

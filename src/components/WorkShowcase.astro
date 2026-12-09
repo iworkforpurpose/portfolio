@@ -1,0 +1,212 @@
+---
+import { PROJECTS, SELECTED_WORK_INTRO } from '../data/portfolio';
+import PixelVoiceWave from './diagrams/PixelVoiceWave.astro';
+import VoiceBoundaryPlate from './diagrams/VoiceBoundaryPlate.astro';
+import PixelPolicyLens from './diagrams/PixelPolicyLens.astro';
+
+const project01 = PROJECTS[0]!;
+const project02 = PROJECTS[1]!;
+const decisionLinks = [
+  { href: '/work/conversational-ai/#voice-decision', label: 'See the turn-taking decision' },
+  {
+    href: '/work/conversational-ai/#tradeoffs-and-architecture',
+    label: 'Read the retrieval tradeoff',
+  },
+  { href: '/lab/action-authority/', label: 'Test the authority gate' },
+];
+---
+
+<!-- Project 01: Borderless Open Acoustic Spread + Interactive Layer Probes -->
+<section id="work" class="open-spread" aria-labelledby="work-heading">
+  <div class="page-frame">
+    <div class="section-head">
+      <span class="section-kicker">01 // SELECTED WORK</span>
+      <h2 id="work-heading" class="section-title">
+        Selected work
+      </h2>
+      <p class="section-subtitle">{SELECTED_WORK_INTRO}</p>
+    </div>
+
+    <article
+      class="project-01"
+      data-layer-probe
+      aria-labelledby={`project-title-${project01.slug}`}
+    >
+      <div class="project-01__layout">
+        <div class="margin-numeral" aria-hidden="true">
+          {project01.index}
+        </div>
+
+        <div class="project-01__content">
+          <div class="project-header-row">
+            <h3 id={`project-title-${project01.slug}`} class="project-title">
+              {project01.title}
+            </h3>
+            <span class="project-meta">
+              {project01.categoryLabel} · {project01.timelineOrStatus}
+            </span>
+          </div>
+
+          <div class="project-01__story">
+            <p class="hero-intro">{project01.leadQuestion}</p>
+            <div>
+              <a class="btn-keycap btn-keycap--secondary" href={`/work/${project01.slug}/`}>
+                <span>{project01.ctaLabel}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+          <div class="layer-probe">
+            <div
+              class="layer-probe-bar"
+              role="group"
+              aria-label="Conversational system layers"
+              data-probe-controls
+              hidden
+            >
+              {project01.failureNotes.map((note, idx) => (
+                <button
+                  type="button"
+                  class="deck-key"
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  data-probe-index={String(idx)}
+                >
+                  <span class="deck-key__pip" aria-hidden="true" />
+                  <span>{note.label}</span>
+                </button>
+              ))}
+            </div>
+            <span class="visually-hidden" role="status" data-probe-status></span>
+            <div class="probe-stage">
+              <div class="voice-evidence" data-probe-visual="0">
+                <PixelVoiceWave />
+              </div>
+              <div class="voice-evidence" data-probe-visual="1" hidden>
+                <VoiceBoundaryPlate type="retrieval" />
+              </div>
+              <div class="voice-evidence" data-probe-visual="2" hidden>
+                <VoiceBoundaryPlate type="authority" />
+              </div>
+              {project01.failureNotes.map((note, idx) => (
+                <div class="layer-probe-readout" data-probe-panel={String(idx)} hidden>
+                  <span class="layer-probe-readout__code">
+                    {note.code} // {note.label}
+                  </span>
+                  <p>{note.summary}</p>
+                  <a class="probe-decision" href={decisionLinks[idx]?.href}>
+                    {decisionLinks[idx]?.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <details class="voice-failure-notes">
+            <summary>Read all three voice failure notes</summary>
+            <div class="margin-errata-band__grid">
+              {project01.failureNotes.map((note) => (
+                <div class="errata-card">
+                  <span class="errata-card__code">{note.code}</span>
+                  <h4 class="errata-card__title">{note.label}</h4>
+                  <p class="errata-card__text">{note.summary}</p>
+                </div>
+              ))}
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Project 02: Recessed Warm-Stone Band + Synthetic Clause Specimens -->
+<section class="ledger-band" aria-labelledby={`project-title-${project02.slug}`}>
+  <div class="page-frame project-01__layout">
+    <div class="margin-numeral" aria-hidden="true">
+      {project02.index}
+    </div>
+
+    <div class="project-02__content">
+      <div class="project-header-row">
+        <h3 id={`project-title-${project02.slug}`} class="project-title">
+          {project02.title}
+        </h3>
+        <span class="status-stamp status-stamp--persimmon">
+          {project02.categoryLabel} · {project02.timelineOrStatus}
+        </span>
+      </div>
+
+      <div class="project-02__grid">
+        <div class="project-02__narrative">
+          <p class="hero-intro">{project02.leadQuestion}</p>
+
+          {project02.implementedItems && project02.plannedItems && (
+            <div class="ledger-split">
+              <div>
+                <h4 class="ledger-col__heading ledger-col__heading--moss">Built so far</h4>
+                <ul class="ledger-list">
+                  {project02.implementedItems.map((item) => (
+                    <li>
+                      <span class="ledger-mark ledger-mark--done" aria-hidden="true">
+                        +
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="ledger-col__heading ledger-col__heading--muted">Planned next</h4>
+                <ul class="ledger-list">
+                  {project02.plannedItems.map((item) => (
+                    <li>
+                      <span class="ledger-mark ledger-mark--next" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+
+          <div>
+            <a class="btn-keycap btn-keycap--secondary" href={`/work/${project02.slug}/`}>
+              <span>{project02.ctaLabel}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="clause-plate">
+          <span class="section-kicker">SYNTHETIC POLICY CLAUSE SPECIMENS</span>
+          <PixelPolicyLens />
+          <div class="clause-snippet clause-snippet--explicit">
+            <strong>[EXPLICIT SCOPE]:</strong> "We do not use business customer content to train our
+            models."
+          </div>
+          <div class="clause-snippet">
+            <strong>[UNKNOWN]:</strong> "We process customer information to provide and improve
+            services."
+          </div>
+          <div class="clause-snippet clause-snippet--conflict">
+            <strong>[POTENTIAL TENSION]:</strong> Product terms deny training while general terms
+            allow model improvement. Check precedence instead of guessing.
+          </div>
+        </div>
+      </div>
+
+      <div class="margin-errata-band" aria-label="Policy intelligence failure boundaries">
+        <div class="margin-errata-band__grid">
+          {project02.failureNotes.map((note) => (
+            <div class="errata-card">
+              <span class="errata-card__code">{note.code}</span>
+              <h4 class="errata-card__title">{note.label}</h4>
+              <p class="errata-card__text">{note.summary}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

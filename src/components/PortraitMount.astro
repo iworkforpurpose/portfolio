@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import portraitImage from '../assets/portrait.jpg';
+
+interface Props {
+  theme?: 'light' | 'dark';
+}
+
+const { theme = 'light' } = Astro.props;
+---
+
+<figure class:list={['portrait-mount', theme === 'dark' && 'portrait-mount--dark']}>
+  <div class="portrait-mount__frame">
+    <span class="crop-tick crop-tick--tl" aria-hidden="true"></span>
+    <span class="crop-tick crop-tick--tr" aria-hidden="true"></span>
+    <span class="crop-tick crop-tick--bl" aria-hidden="true"></span>
+    <span class="crop-tick crop-tick--br" aria-hidden="true"></span>
+
+    <Image
+      class="portrait-mount__img"
+      src={portraitImage}
+      alt="Black-and-white studio portrait of Vighnesh Nama"
+      widths={[360, 720]}
+      sizes="(max-width: 55.99rem) 280px, 296px"
+      format="webp"
+      quality={85}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <figcaption class="portrait-mount__caption">Vighnesh Nama · AI Engineer</figcaption>
+</figure>

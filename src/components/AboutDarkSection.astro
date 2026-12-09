@@ -1,0 +1,45 @@
+---
+import { ABOUT } from '../data/portfolio';
+import PortraitMount from './PortraitMount.astro';
+---
+
+<section id="about" class="dark-band" aria-labelledby="about-heading">
+  <div class="page-frame">
+    <div class="section-head">
+      <span class="section-kicker">03 // ABOUT & PRACTICE</span>
+      <h2 id="about-heading" class="section-title dark-band__title">
+        {ABOUT.heading}
+      </h2>
+      <p class="section-subtitle dark-band__subtitle">{ABOUT.subhead}</p>
+    </div>
+
+    <div class="about-grid">
+      <PortraitMount theme="dark" />
+
+      <div class="prose-stack">
+        {ABOUT.paragraphs.map((paragraph) => (
+          <p class="dark-band__prose">{paragraph}</p>
+        ))}
+
+        <div class="education-plate">
+          <div>
+            <span class="section-kicker">Education</span>
+            <p class="education-plate__degree">{ABOUT.education.degree}</p>
+          </div>
+          <p class="education-plate__meta">
+            {ABOUT.education.institution} · {ABOUT.education.year}
+          </p>
+        </div>
+
+        <div>
+          <h3 class="section-kicker dark-band__sublabel">Exploring</h3>
+          <ul class="interest-tags">
+            {ABOUT.exploring.map((topic) => (
+              <li class="interest-tag">{topic}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

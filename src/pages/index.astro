@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import BenchDeck from '../components/BenchDeck.astro';
+import WorkShowcase from '../components/WorkShowcase.astro';
+import CapabilitiesSection from '../components/CapabilitiesSection.astro';
+import AboutDarkSection from '../components/AboutDarkSection.astro';
+import ContactSpread from '../components/ContactSpread.astro';
+import VoiceContinuity from '../components/VoiceContinuity.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { PROFILE } from '../data/portfolio';
+---
+
+<BaseLayout enableInspectRoot>
+  <VoiceContinuity />
+  <SiteHeader />
+
+  <main id="main-content" tabindex="-1">
+    <div class="arrival-spread page-frame">
+      <section id="top" class="poster-hero" aria-labelledby="hero-heading">
+        <div class="poster-hero__grid">
+          <div class="poster-hero__main">
+            <div class="poster-hero__kicker-row">
+              <div class="poster-identity">
+                <span class="poster-identity__name">{PROFILE.name}</span>
+                <span class="poster-identity__role">{PROFILE.role}</span>
+              </div>
+              <span class="edition-tag">{PROFILE.editionLabel}</span>
+            </div>
+
+            <h1 id="hero-heading" class="poster-title">
+              {PROFILE.heroHeadlinePrefix}{' '}
+              <span class="hero-title__break">{PROFILE.heroHeadlineBreak}</span>
+            </h1>
+
+            <p class="hero-intro">{PROFILE.intro}</p>
+            <p class="hero-supporting">{PROFILE.supportingLine}</p>
+
+            <div class="action-row">
+              <a class="btn-keycap btn-keycap--primary" href="#work">
+                <span>{PROFILE.actions.explore}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+
+              <a
+                class="btn-keycap btn-keycap--secondary"
+                href={PROFILE.cvHref}
+                download={PROFILE.cvDownloadFilename}
+              >
+                <span>{PROFILE.actions.cv}</span>
+              </a>
+
+              <a class="btn-keycap btn-keycap--secondary" href="#contact">
+                <span>{PROFILE.actions.contact}</span>
+              </a>
+            </div>
+          </div>
+
+          <p class="arrival-availability">{PROFILE.availability}</p>
+        </div>
+      </section>
+
+      <BenchDeck />
+    </div>
+
+    <WorkShowcase />
+
+    <CapabilitiesSection />
+
+    <AboutDarkSection />
+
+    <ContactSpread />
+  </main>
+
+  <SiteFooter />
+
+  <script>
+    import '../scripts/instrument';
+  </script>
+</BaseLayout>

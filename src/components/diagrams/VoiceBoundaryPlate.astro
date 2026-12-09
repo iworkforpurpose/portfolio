@@ -1,0 +1,80 @@
+---
+interface Props {
+  type: 'retrieval' | 'authority';
+}
+const { type } = Astro.props;
+const retrieval = type === 'retrieval';
+const subject = retrieval ? 'Routine question' : 'Tentative request';
+const gate = retrieval ? 'Context check' : 'Authority check';
+const through = retrieval ? 'Answer in context' : 'Wait for confirmation';
+const branch = retrieval ? 'Search if needed' : 'Commit after checks';
+const fault = retrieval ? 'Unnecessary lookup' : 'Unchecked action';
+---
+
+<figure class="pixel-specimen voice-boundary">
+  <svg
+    class="pixel-specimen__svg"
+    viewBox="0 0 420 112"
+    role="img"
+    aria-label={
+      retrieval
+        ? 'Conditional retrieval branch between a question and an answer'
+        : 'Authorization gate between a tentative request and execution'
+    }
+  >
+    <rect width="420" height="112" fill="#ece6d9" />
+    <path
+      d="M84 39h211 M210 39v46h85"
+      fill="none"
+      stroke="#7b817e"
+      stroke-width="2"
+      stroke-dasharray="3 4"
+    />
+    <path class="diagram-layer--build-only" d="M84 39h211" stroke="#1f5b3d" stroke-width="2" />
+    <path
+      class="diagram-layer--break"
+      d={retrieval ? 'M84 39h126v46h85' : 'M59 52v33h235'}
+      fill="none"
+      stroke="#b83214"
+      stroke-width="3"
+    />
+    <g class="voice-boundary__input">
+      <rect x="12" y="23" width="95" height="32" fill="#fbf9f4" stroke="#182026" />
+      <text x="59.5" y="42">
+        {subject}
+      </text>
+    </g>
+    <rect x="156" y="23" width="108" height="32" fill="#fbf9f4" stroke="#182026" />
+    <text x="210" y="42">
+      {gate}
+    </text>
+    <g class="diagram-layer--build-only">
+      <rect x="294" y="23" width="114" height="32" fill="#e6f0ea" stroke="#1f5b3d" />
+      <text x="351" y="42">
+        {through}
+      </text>
+      <rect x="294" y="70" width="114" height="29" fill="#fbf9f4" stroke="#7b817e" />
+      <text x="351" y="87">
+        {branch}
+      </text>
+    </g>
+    <g class="diagram-layer--break">
+      <rect x="294" y="70" width="114" height="29" fill="#faece7" stroke="#b83214" />
+      <text x="351" y="87">
+        {fault}
+      </text>
+    </g>
+  </svg>
+  <figcaption class="pixel-specimen__caption">
+    <span class="voice-caption--build">
+      {retrieval
+        ? 'Build: Answer from context. Search only when more evidence is needed.'
+        : 'Build: A tentative request waits for confirmation and backend checks.'}
+    </span>
+    <span class="voice-caption--break">
+      {retrieval
+        ? 'Break: Even a routine question takes the unnecessary lookup path.'
+        : 'Break: The tentative request bypasses authority checks and triggers an unchecked action.'}
+    </span>
+  </figcaption>
+</figure>
